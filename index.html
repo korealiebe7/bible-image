@@ -14,7 +14,7 @@
 </style>
 </head>
 <body>
-<header class="wrap topbar"><a class="brand" href="#top">말씀을 그리다</a><div class="right"><a class="studio-link" href="/studio/">✦ 성경 이미지 만들기</a>　성경 장면 이미지 스타일 비교 · 학습용</div></header>
+<header class="wrap topbar"><a class="brand" href="#top">말씀을 그리다</a><div class="right"><a class="studio-link" href="/studio/">성경이미지 스튜디오로 가기</a>　성경 장면 이미지 스타일 비교 · 학습용</div></header>
 <main id="top">
 <section class="wrap hero"><div><div class="eyebrow">BIBLE STORY · VISUAL STUDY</div><h1>한 장면,<br><em>열 가지 시선</em></h1><p class="lead">같은 본문을 서로 다른 그림 언어로 바라보며, 스타일이 말씀의 행동을 어떻게 드러내고 해석하는지 비교해 보세요.</p></div><aside class="hero-note"><strong>이번 비교의 질문</strong>어떤 그림이 본문 속 행동을 가장 또렷하게 보여 주나요? 각 스타일은 무엇을 더하거나 생략했나요?</aside></section>
 <section class="wrap story"><div class="story-main"><div class="kicker">공통 본문 · 누가복음 10:33–35</div><blockquote>“사마리아 사람은 … 그를 보고 불쌍히 여겨 가까이 가서 기름과 포도주를 그 상처에 붓고 싸매고 자기 짐승에 태워 주막으로 데리고 가서 돌보아 주니라.”</blockquote><small>누가복음 10:33–34 일부 · 개역개정</small></div><div class="story-meta"><strong>이번에 비교하는 한 순간</strong><p>사마리아 사람이 천으로 다친 이의 상처를 싸매는 장면. 본문 속 비유를 시각화한 이미지이며, 역사적 사건의 기록 사진이 아닙니다.</p></div></section>
@@ -55,3 +55,4 @@ const compareModal=document.querySelector('#compareModal');function closeCompare
 const modal=document.querySelector('#modal');function openModal(id){const x=items.find(a=>a.id===id);document.querySelector('#modalImg').src=`assets/${x.file}`;document.querySelector('#modalImg').alt=x.title+' 스타일 이미지';document.querySelector('#modalTitle').textContent=x.title;document.querySelector('#modalDescription').textContent=x.focus;modal.classList.add('open');document.querySelector('#closeModal').focus()}function closeModal(){modal.classList.remove('open')}document.querySelector('#closeModal').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCompare()}});
 </script>
 </body></html>
+
