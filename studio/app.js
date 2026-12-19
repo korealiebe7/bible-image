@@ -1,6 +1,13 @@
 const $=id=>document.getElementById(id)
 const sizes={'16:9':'1536x864','4:3':'1344x1008','1:1':'1024x1024','3:4':'1008x1344','9:16':'864x1536'}
 let style=styles[0], ratio='16:9', serverKey=false, busy=false, lastUrl=''
+const geminiModels={
+ 'gemini-3.1-flash-lite-image':{name:'Gemini 3.1 Flash Lite Image',price:'약 $0.034/1K 이미지'},
+ 'gemini-nano-banana-3':{name:'Nano Banana 3',price:'약 $0.034/1K 이미지'},
+ 'gemini-nano-banana-2.1':{name:'Nano Banana 2.1',price:'약 $0.034/1K 이미지'},
+ 'gemini-3.1-flash-image':{name:'Gemini 3.1 Flash Image',price:'약 $0.067/1K 이미지'},
+ 'gemini-3-pro-image':{name:'Gemini 3 Pro Image',price:'약 $0.134/1K 이미지'}
+}
 const local=location.protocol==='http:'&&location.host==='127.0.0.1:48731'
 if(local)fetch('/config').then(r=>r.text()).then(t=>serverKey=t==='yes').catch(()=>{})
 function option(parent,label,choose){
@@ -80,12 +87,23 @@ $('zoom').onclick=$('art').onclick=()=>{
  $('full').alt=$('picture').alt
  $('large').showModal()
 }
-$('settings').onclick=()=>{
- $('keyNote').textContent='이미지 생성에 OpenAI API 키가 필요합니다. 입력한 키는 이번 요청에만 사용합니다.'
- $('token').disabled=false
- $('options').showModal()
+function syncProviderSettings(){
+ const gemini=$('provider').value==='gemini'
+ $('modelSettings').hidden=!gemini
+ $('openaiKeyGroup').hidden=gemini
+ $('geminiKeyGroup').hidden=!gemini
+ const selected=geminiModels[$('model').value]
+ $('modelNote').textContent=selected?selected.price+' · 1K 출력 이미지 기준 예상액, 입력 비용 별도 · 환율과 실제 요금은 Google 요금표를 확인하세요.':''
+ $('keyNote').textContent=gemini?'Gemini API 키는 저장하지 않고 이 브라우저에서 이미지 생성 요청을 보낼 때만 사용합니다.':'OpenAI API 키는 저장하지 않고 이 브라우저에서 이미지 생성 요청을 보낼 때만 사용합니다.'
 }
-$('apply').onclick=()=>{$('options').close();$('message').textContent=$('token').value.trim()?'이미지 생성 버튼을 눌러 주세요.':''}
+$('provider').onchange=syncProviderSettings
+$('model').onchange=syncProviderSettings
+$('settings').onclick=()=>{syncProviderSettings();$('options').showModal()}
+$('apply').onclick=()=>{
+ const key=$('provider').value==='gemini'?$('geminiToken').value.trim():$('token').value.trim()
+ $('options').close()
+ $('message').textContent=key?'이미지 생성 버튼을 눌러 주세요.':''
+}
 function lock(state){
  busy=state
  document.querySelectorAll('main button,textarea,#settings').forEach(el=>el.disabled=state)
@@ -93,13 +111,14 @@ function lock(state){
 }
 $('generate').onclick=async()=>{
  if(!focusPrompt()||busy)return
- const key=$('token').value.trim()
+ const provider=$('provider').value
+ const key=provider==='gemini' ? $('geminiToken').value.trim() : $('token').value.trim()
  if(!key){ $('settings').click();return }
  lock(true)
  $('message').textContent='완성되면 위에 새 그림이 표시됩니다.'
  try{
-  const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,prompt:$('prompt').value,size:sizes[ratio]})})
-  if(!res.ok)throw Error(await res.text())
+  const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,key,model:provider==='gemini'?$('model').value:'',prompt:$('prompt').value,size:sizes[ratio],ratio})})
+  if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.error||'이미지 생성에 실패했습니다.')}
   const url=URL.createObjectURL(await res.blob())
   if(lastUrl)URL.revokeObjectURL(lastUrl)
   lastUrl=url

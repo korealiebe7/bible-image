@@ -22,11 +22,19 @@
 <textarea id="prompt" maxlength="16000" placeholder="주제나 본문을 입력하면 여기에 프롬프트가 표시됩니다. 생성 전에 직접 수정할 수 있어요."></textarea>
 <div id="message" role="status"></div>
 <button id="generate" class="wide">✦　이미지 한 장 생성하기</button>
-<small>이미지를 생성하면 OpenAI API 사용료가 발생합니다.</small>
+<small>선택한 생성 서비스의 API 사용료가 발생할 수 있습니다.</small>
 </section></main>
 <dialog id="options"><form method="dialog"><button class="close">닫기 ×</button></form><h2>이미지 생성 설정</h2>
-<p id="keyNote"></p><label for="token">OpenAI API 키</label><input type="password" id="token" autocomplete="off" placeholder="sk-…">
-<p>키는 이 창을 새로고침하면 지워집니다. 이미지 생성 시 프롬프트와 키를 이 컴퓨터의 서버를 통해 OpenAI로 보냅니다.</p>
-<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API 키 관리 ↗</a><button class="wide" id="apply">이 창에서 사용하기</button></dialog>
+<label for="provider">이미지 생성 서비스</label><select id="provider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option></select>
+<div id="modelSettings" hidden><label for="model">Gemini 이미지 모델</label><select id="model">
+<option value="gemini-3.1-flash-lite-image">유료 · Gemini 3.1 Flash Lite Image · 약 $0.034/1K 이미지</option>
+<option value="gemini-nano-banana-3">유료 · Nano Banana 3 · 약 $0.034/1K 이미지</option>
+<option value="gemini-nano-banana-2.1">유료 · Nano Banana 2.1 · 약 $0.034/1K 이미지</option>
+<option value="gemini-3.1-flash-image">유료 · Gemini 3.1 Flash Image · 약 $0.067/1K 이미지</option>
+<option value="gemini-3-pro-image">유료 · Gemini 3 Pro Image · 약 $0.134/1K 이미지</option>
+</select><p id="modelNote"></p><p class="tier-note">현재 Gemini 이미지 모델은 무료 API 등급에서 이미지 생성을 제공하지 않습니다. 유료 이미지 모델을 사용하려면 Google AI Studio에서 결제 등급을 설정해야 합니다. 텍스트 입력 비용이 별도로 더해질 수 있습니다.</p></div>
+<div id="openaiKeyGroup"><label for="token">OpenAI API 키</label><input type="password" id="token" autocomplete="off" placeholder="sk-…"><p>키는 이 창을 새로고침하면 지워집니다. 이미지 생성 요청에만 사용됩니다.</p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API 키 발급 ↗</a></div>
+<div id="geminiKeyGroup" hidden><label for="geminiToken">Gemini API 키</label><input type="password" id="geminiToken" autocomplete="off" placeholder="AI Studio에서 발급한 API 키"><p>키 발급: Google AI Studio에 로그인한 뒤 ‘API keys’에서 ‘Create API key’를 선택하고 프로젝트를 만들거나 선택해 키를 복사하세요. 키는 새로고침하면 지워지며, 생성 요청에만 서버를 거쳐 Google로 전송됩니다.</p><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Gemini API 키 만들기 ↗</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">모델별 요금 확인 ↗</a></div>
+<p id="keyNote"></p><button class="wide" id="apply">이 창에서 사용하기</button></dialog>
 <dialog id="large"><form method="dialog"><button class="close">닫기 ×</button></form><img id="full" alt=""></dialog>
 </body></html>

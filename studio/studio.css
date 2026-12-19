@@ -10,7 +10,7 @@ main{display:grid;grid-template-columns:1fr 1.1fr;gap:4%;padding:32px 0 60px;ali
 section{min-width:0}.right,dialog{background:#fffefa;padding:26px;border:1px solid #dedfd5;border-radius:22px;box-shadow:0 10px 40px #23392508}
 h1,h2{margin:0;font-weight:700;letter-spacing:-.035em}h1{font-size:clamp(26px,3vw,36px);margin-bottom:17px}h2{font-size:18px}
 i{font:700 14px Paperlogy;color:#b6532a;margin-right:7px}
-button,input,textarea{font:inherit;color:inherit;border:1px solid #d6dbd2;background:white;border-radius:10px;padding:8px 14px}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d6dbd2;background:white;border-radius:10px;padding:8px 14px}
 button,a{cursor:pointer;font-size:14px}button:hover{border-color:#28634c;background:#eff5ed}
 button:disabled{opacity:.6;cursor:wait}button:focus-visible,textarea:focus,input:focus{outline:2px solid #b25730;outline-offset:2px}
 .link,a{border:none;background:none;padding:5px 0;color:#326451;text-decoration:underline;text-underline-offset:4px}
@@ -39,3 +39,5 @@ dialog{width:min(440px,94%);color:inherit}dialog::backdrop{background:#102019bb}
 @media(max-width:540px){.brand span{font-size:12px;padding-left:7px;margin:0}.brand{gap:4px;font-size:20px}nav button{font-size:12px;padding:7px}#gallery{grid-template-columns:repeat(3,1fr)}#ratios button{flex-direction:column;font-size:12px}main{padding-top:20px}h2{font-size:16px}#gallery img{aspect-ratio:1.5}}
 .home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #c8d8cc;border-radius:999px;background:#eaf1eb;color:#205642;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}.home-link:hover{background:#dce9de;border-color:#9db8a5;transform:translateY(-1px)}.home-link:focus-visible{outline:3px solid #b25730;outline-offset:3px}
 @media(max-width:540px){nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand settings" "home home";height:auto;min-height:70px;padding:10px 0;gap:8px}.brand{grid-area:brand;justify-content:flex-start}.home-link{grid-area:home;width:100%}#settings{grid-area:settings}}
+
+#options label{display:block;margin:13px 0 5px;font-weight:700}#options select{width:100%;margin:0 0 12px;padding:10px 12px}#options p{margin:7px 0 10px;line-height:1.6}#options .tier-note{border-left:3px solid #d87749;background:#f9f1e8;padding:10px 12px;border-radius:0 9px 9px 0;color:#70442f}#options [hidden]{display:none!important}
