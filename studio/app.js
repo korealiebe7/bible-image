@@ -13,7 +13,7 @@ function option(parent,label,choose){
 styles.forEach(s=>{
  const btn=option('gallery',s.title,()=>style=s)
  const img=new Image()
- img.src='assets/'+s.file
+ img.src=s.file
  img.alt=''
  btn.prepend(img)
 })
@@ -46,7 +46,7 @@ function refresh(){
  $('chosen').textContent=style.title
  if(lastUrl)$('save').textContent='직전 결과 저장 ↓'
  $('heading').textContent='스타일 미리보기'
- $('picture').src='assets/'+style.file
+ $('picture').src=style.file
  $('picture').alt=style.title+' 예시, 사마리아 사람이 상처를 돌보는 장면'
  $('caption').textContent=style.title
  $('info').textContent=style.desc+' · 예시는 누가복음 10장입니다.'
@@ -117,3 +117,4 @@ $('generate').onclick=async()=>{
  }catch(err){$('message').textContent=err instanceof TypeError?'JoyP.cmd가 실행 중인지 확인해 주세요.':err.message}
  finally{lock(false)}
 }
+
