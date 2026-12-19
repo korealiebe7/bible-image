@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JoyP · 성경 이미지 만들기</title>
+<link rel="stylesheet" href="studio.css"><script src="styles.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header><nav><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#bb592f" d="M1 6l16 5v21L1 26z"/><path fill="#244f43" d="M19 11l16-5v20l-16 6z"/><circle cx="18" cy="5" r="4" fill="#e4a449"/></svg>JoyP <span>성경 이미지 스튜디오</span></div><button id="settings">생성 설정</button></nav></header>
+<main>
+<section>
+<h1>성경 이미지 만들기</h1>
+<div class="line"><h2><i>01</i> 주제 또는 성경 본문</h2><button class="link" id="sample">예시 넣기</button></div>
+<textarea id="source" maxlength="10000" placeholder="예) 누가복음 10장 34절에서 사마리아 사람이 다친 이의 상처를 싸매는 장면"></textarea>
+<div class="line"><h2><i>02</i> 그림 스타일</h2><span id="chosen"></span></div>
+<div id="gallery"></div>
+<h2><i>03</i> 화면 비율</h2><div id="ratios"></div>
+<button id="compose" class="wide">프롬프트 만들기 <span>→</span></button>
+</section>
+<section class="right">
+<div class="line"><h2 id="heading">스타일 미리보기</h2><button id="zoom" class="link">크게 보기 ↗</button></div>
+<button id="art"><img id="picture" alt=""></button>
+<div class="line caption"><b id="caption"></b><a hidden id="save" download>PNG 저장 ↓</a></div>
+<p id="info"></p>
+<div class="line"><h2><label for="prompt">이미지 프롬프트</label></h2><button id="copy" class="link">복사하기</button></div>
+<textarea id="prompt" maxlength="16000" placeholder="주제나 본문을 입력하면 여기에 프롬프트가 표시됩니다. 생성 전에 직접 수정할 수 있어요."></textarea>
+<div id="message" role="status"></div>
+<button id="generate" class="wide">✦　이미지 한 장 생성하기</button>
+<small>이미지를 생성하면 OpenAI API 사용료가 발생합니다.</small>
+</section></main>
+<dialog id="options"><form method="dialog"><button class="close">닫기 ×</button></form><h2>이미지 생성 설정</h2>
+<p id="keyNote"></p><label for="token">OpenAI API 키</label><input type="password" id="token" autocomplete="off" placeholder="sk-…">
+<p>키는 이 창을 새로고침하면 지워집니다. 이미지 생성 시 프롬프트와 키를 이 컴퓨터의 서버를 통해 OpenAI로 보냅니다.</p>
+<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API 키 관리 ↗</a><button class="wide" id="apply">이 창에서 사용하기</button></dialog>
+<dialog id="large"><form method="dialog"><button class="close">닫기 ×</button></form><img id="full" alt=""></dialog>
+</body></html>
